@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027年1月行事曆（115-1）</title>
+<meta name="claude:search" content="115學年度第一學期、2027年1月的互動式學校行事曆。可點日期看活動、依類別篩選，並顯示距離期末評量和寒假的倒數天數。色彩活潑的校園風格。">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#d9efff;--card:#fff;--ink:#1d3566;--line:#c9daf5;--red:#d92b36;--test:#ffe38a;--act:#e8d6ff;--off:#ffd2d2;--eng:#cbe8ff;--chip:#24204f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10192e;--card:#1b2745;--ink:#e6eeff;--line:#34466f;--red:#ff7b84}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10192e;--card:#1b2745;--ink:#e6eeff;--line:#34466f;--red:#ff7b84}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Huninn,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+h1{margin:0;font-size:2.4rem}h1 small{font-size:1rem}
+p{margin:4px 0 12px}
+.count{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.count div{background:var(--card);border:3px dashed #f5a33b;border-radius:18px;padding:10px;text-align:center}
+.count div+div{border-color:#a98be8}
+.count b{display:block;font-size:2.6rem;color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;cursor:pointer}
+nav button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.w{text-align:center;padding:6px 0;border-radius:8px;color:#1d2440;font-weight:bold}
+.day{min-height:88px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:4px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}
+.day>b{font-size:1.1rem}.red>b{color:var(--red)}
+.today{border-color:#f58a1f;border-width:4px}
+.sel{outline:3px solid #2f7de1;outline-offset:1px}
+.e{display:block;border-radius:6px;padding:2px 4px;font-size:.78rem;color:var(--chip);line-height:1.3}
+.test{background:var(--test)}.act{background:var(--act)}.off{background:var(--off)}.eng{background:var(--eng)}
+.dim{opacity:.2}
+#info{background:var(--card);border-radius:16px;padding:14px;margin-top:12px}
+#info h2{margin:0 0 8px;font-size:1.2rem}#info .e{font-size:1rem;padding:8px;margin-top:6px}
+@media(max-width:600px){main{padding:8px}.grid{gap:2px}.day{min-height:68px;padding:2px}.e{font-size:.62rem;padding:2px 1px;line-height:1.2;overflow-wrap:anywhere}#info .e{font-size:1rem;padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>1月 2027 <small>115-1</small></h1>
+<p>加油！一起迎接更棒的自己！</p>
+<section class="count" id="count"></section>
+<nav id="nav"></nav>
+<div class="grid" id="grid"></div>
+<section id="info" aria-live="polite"></section>
+<p style="text-align:center;margin-top:14px">認真學習・快樂成長</p>
+</main>
+<script>
+const EV={1:[["🇹🇼 開國紀念日 放假一天","off"]],4:[["📖 英語期末評量","test"],["📚 晨光故事結束","act"]],5:[["🏆 榮譽之星頒選（三）","act"]],6:[["🍴 榮譽之星餐會（三）","act"]],8:[["📕 圖書館停止借閱","act"]],12:[["📝 期末評量","test"]],13:[["✏️ 期末評量","test"]],15:[["🎵 英語歌謠比賽","eng"]],18:[["🏪 跳蚤市場","act"]],19:[["📘 上午領教科書","act"],["🧹 大掃除","act"],["✍️ 指派寒假作業","act"],["📄 發放成績單","act"]],20:[["📣 第一學期休業式","act"]],21:[["⛄ 寒假開始","off"]]};
+const W="日一二三四五六",$=id=>document.getElementById(id);
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const diff=d=>Math.round((Date.UTC(2027,0,d)-today)/864e5);
+const todayDay=1-diff(1);
+let sel=todayDay>=1&&todayDay<=31?todayDay:12,filter="";
+
+function counts(){
+  const t=diff(12),h=diff(21);
+  $("count").innerHTML=
+   `<div>${t>0?`距離期末評量還有<b>${t} 天</b>`:diff(13)>=0?"<b>評量中</b>期末加油！":"<b>完成</b>期末評量結束了"}</div>`+
+   `<div>${h>0?`距離寒假還有<b>${h} 天</b>`:"<b>放假囉</b>寒假快樂！"}</div>`;
+}
+function info(){
+  const n=diff(sel),list=EV[sel]||[];
+  $("info").innerHTML=`<h2>1月${sel}日（${W[(sel+4)%7]}）${n>0?`，還有 ${n} 天`:n===0?"，就是今天":""}</h2>`+
+   (list.map(e=>`<span class="e ${e[1]}">${e[0]}</span>`).join("")||"這一天沒有安排活動。");
+}
+function grid(){
+  let h=[..."日一二三四五六"].map((w,i)=>`<div class="w" style="background:${["#ff8a8a","#ffbd66","#ffe066","#a5dc9a","#8fc8ff","#cbb0ff","#ffa9bd"][i]}">${w}</div>`).join("")+"<div></div>".repeat(5);
+  for(let d=1;d<=31;d++){
+    const list=EV[d]||[],red=(d+4)%7%6===0||d===1||d===21;
+    const dim=filter&&!list.some(e=>e[1]===filter);
+    h+=`<button class="day${red?" red":""}${d===todayDay?" today":""}${d===sel?" sel":""}${dim?" dim":""}" data-d="${d}" aria-pressed="${d===sel}" aria-label="1月${d}日 ${list.map(e=>e[0]).join("、")}"><b>${d}</b>${list.map(e=>`<span class="e ${e[1]}">${e[0]}</span>`).join("")}</button>`;
+  }
+  $("grid").innerHTML=h;
+}
+function nav(){
+  $("nav").innerHTML=[["","全部"],["test","評量"],["act","校園活動"],["eng","英語比賽"],["off","假期"]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===filter}">${n}</button>`).join("");
+}
+$("grid").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;sel=+b.dataset.d;grid();info();$("grid").querySelector(".sel").focus({preventScroll:true})};
+$("nav").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;nav();grid()};
+counts();nav();grid();info();
+</script>
+</body>
+</html>
